@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Design & Surface Plans | VAT-Builders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffbf0',
+                            100: '#fef1d8',
+                            500: '#f59e0b', // Construction Amber
+                            600: '#d97706',
+                            900: '#78350f',
+                        },
+                        industrial: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Dual Language CSS */
+        body[data-lang="en"] .lang-ta { display: none !important; }
+        body[data-lang="ta"] .lang-en { display: none !important; }
+        
+        .blueprint-bg {
+            background-color: #0f172a;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body data-lang="en" class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 22h20"/>
+                    <path d="M12 2v20"/>
+                    <path d="m4 12 8-8 8 8"/>
+                    <path d="M8 22v-6a4 4 0 0 1 8 0v6"/>
+                </svg>
+                <a href="index.html" class="text-xl font-extrabold tracking-tight text-white uppercase hover:opacity-80 transition">
+                    VAT<span class="text-brand-500">-Builders</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-4 lg:gap-6">
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex space-x-8 text-sm font-semibold text-slate-300 mr-4">
+                    <a href="index.html" class="hover:text-brand-500 transition">
+                        <span class="lang-en">Home</span><span class="lang-ta">முகப்பு</span>
+                    </a>
+                    <a href="#services" class="text-brand-500 hover:text-brand-400 transition">
+                        <span class="lang-en">Design Services</span><span class="lang-ta">வடிவமைப்பு சேவைகள்</span>
+                    </a>
+                    <a href="rental.html" class="hover:text-brand-500 transition">
+                        <span class="lang-en">Rental Materials</span><span class="lang-ta">வாடகை பொருட்கள்</span>
+                    </a>
+                </div>
+                
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-1.5 border border-slate-600 rounded-md hover:bg-slate-800 transition text-xs font-bold text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                    <span id="lang-btn-text">தமிழ்</span>
+                </button>
+
+                <!-- Desktop Quote Button -->
+                <a href="#contact" class="hidden md:inline-block px-5 py-2.5 bg-brand-500 text-industrial-950 text-sm font-semibold rounded-md hover:bg-brand-600 transition">
+                    <span class="lang-en">Get an Estimate</span><span class="lang-ta">மதிப்பீடு பெற</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-white hover:text-brand-500 focus:outline-none transition p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-industrial-950/95 backdrop-blur-md border-t border-slate-800 absolute w-full shadow-xl">
+            <div class="flex flex-col px-4 pt-4 pb-8 space-y-5 text-center">
+                <a href="index.html" class="text-base font-semibold text-slate-300 hover:text-brand-500 transition">
+                    <span class="lang-en">Home</span><span class="lang-ta">முகப்பு</span>
+                </a>
+                <a href="#services" onclick="toggleMobileMenu()" class="text-base font-bold text-brand-500 transition">
+                    <span class="lang-en">Design Services</span><span class="lang-ta">வடிவமைப்பு சேவைகள்</span>
+                </a>
+                <a href="rental.html" class="text-base font-semibold text-slate-300 hover:text-brand-500 transition">
+                    <span class="lang-en">Rental Materials</span><span class="lang-ta">வாடகை பொருட்கள்</span>
+                </a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="mt-4 mx-auto w-full max-w-[250px] px-5 py-3 bg-brand-500 text-industrial-950 text-base font-bold rounded-md hover:bg-brand-600 transition">
+                    <span class="lang-en">Get an Estimate</span><span class="lang-ta">மதிப்பீடு பெற</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 blueprint-bg overflow-hidden border-b-4 border-brand-500">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-brand-500/30 text-brand-500 text-xs font-bold uppercase tracking-wider mb-8 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="lang-en">Architectural Design Studio</span><span class="lang-ta">கட்டிடக்கலை வடிவமைப்பு ஸ்டுடியோ</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight max-w-4xl mx-auto">
+                <span class="lang-en">Precision <span class="text-brand-500">Home Design</span> & Surface Planning.</span>
+                <span class="lang-ta">துல்லியமான <span class="text-brand-500">வீட்டு வடிவமைப்பு</span> & மேற்பரப்பு திட்டமிடல்.</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                <span class="lang-en">Transform your vision into reality. We create detailed 2D floor plans, 3D elevations, and accurate cost estimations tailored to your plot and budget.</span>
+                <span class="lang-ta">உங்கள் கனவை நனவாக்குங்கள். உங்கள் இடம் மற்றும் பட்ஜெட்டிற்கு ஏற்ப விரிவான 2D தரைத்தள திட்டங்கள், 3D முகப்பு வடிவமைப்புகள் மற்றும் துல்லியமான செலவு மதிப்பீடுகளை நாங்கள் உருவாக்குகிறோம்.</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="px-8 py-4 bg-brand-500 text-industrial-950 font-bold rounded-lg hover:bg-brand-600 transition shadow-lg">
+                    <span class="lang-en">Start Your Design</span><span class="lang-ta">உங்கள் வடிவமைப்பைத் தொடங்குங்கள்</span>
+                </a>
+                <a href="#portfolio" class="px-8 py-4 bg-transparent border-2 border-slate-500 text-white font-bold rounded-lg hover:bg-slate-800 hover:border-slate-400 transition">
+                    <span class="lang-en">View Sample Plans</span><span class="lang-ta">மாதிரி திட்டங்களை காண்க</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-600 font-bold tracking-wide uppercase mb-2">
+                    <span class="lang-en">Our Process</span><span class="lang-ta">எங்கள் செயல்முறை</span>
+                </h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-industrial-900">
+                    <span class="lang-en">Complete Architectural Planning</span><span class="lang-ta">முழுமையான கட்டிடக்கலை திட்டமிடல்</span>
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- 2D Plan -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-500 hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 bg-industrial-900 text-brand-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-industrial-900 mb-3">
+                        <span class="lang-en">2D Floor Plans</span><span class="lang-ta">2D தரைத்தள திட்டங்கள்</span>
+                    </h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <span class="lang-en">Accurate spatial layouts optimizing every square foot of your property for comfort and utility.</span>
+                        <span class="lang-ta">உங்கள் சொத்தின் ஒவ்வொரு சதுர அடியையும் வசதிக்காக மேம்படுத்தும் துல்லியமான இட அமைப்புகள்.</span>
+                    </p>
+                </div>
+
+                <!-- 3D Elevation -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-500 hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 bg-industrial-900 text-brand-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-9 5-9-5"/><path d="m21 8-9 5-9-5"/><path d="m3 8 9-5 9 5"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-industrial-900 mb-3">
+                        <span class="lang-en">3D Elevations</span><span class="lang-ta">3D முகப்பு வடிவமைப்பு</span>
+                    </h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <span class="lang-en">Realistic exterior renders so you can visualize the final look of your home before construction begins.</span>
+                        <span class="lang-ta">கட்டுமானம் தொடங்குவதற்கு முன் வீட்டின் இறுதித் தோற்றத்தைக் காண உதவும் யதார்த்தமான வெளிப்புற 3D படங்கள்.</span>
+                    </p>
+                </div>
+
+                <!-- Vastu / Surface -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-500 hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 bg-industrial-900 text-brand-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.08 4.24-4.24 1.08 1.08-4.24z"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-industrial-900 mb-3">
+                        <span class="lang-en">Vastu Compliance</span><span class="lang-ta">வாஸ்து முறைப்படி</span>
+                    </h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <span class="lang-en">Designs meticulously planned according to traditional Vastu Shastra for positive energy and harmony.</span>
+                        <span class="lang-ta">நேர்மறை ஆற்றல் மற்றும் நல்லிணக்கத்திற்காக பாரம்பரிய வாஸ்து சாஸ்திரத்தின்படி திட்டமிடப்பட்ட வடிவமைப்புகள்.</span>
+                    </p>
+                </div>
+
+                <!-- Estimation -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-500 hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 bg-industrial-900 text-brand-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-industrial-900 mb-3">
+                        <span class="lang-en">Cost Estimation</span><span class="lang-ta">செலவு மதிப்பீடு</span>
+                    </h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <span class="lang-en">Highly detailed material and labor cost breakdowns to ensure your project stays within budget.</span>
+                        <span class="lang-ta">திட்டம் உங்கள் பட்ஜெட்டிற்குள் இருப்பதை உறுதிசெய்ய, பொருள் மற்றும் உழைப்புச் செலவுகளின் விரிவான பகுப்பாய்வு.</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-industrial-900 mb-4">
+                    <span class="lang-en">Sample Design Plans</span><span class="lang-ta">மாதிரி வடிவமைப்பு திட்டங்கள்</span>
+                </h2>
+                <p class="text-slate-600">
+                    <span class="lang-en">Explore our portfolio of architectural layouts and 3D renders.</span>
+                    <span class="lang-ta">எங்கள் கட்டிடக்கலை அமைப்புகள் மற்றும் 3D படங்களின் தொகுப்பை ஆராயுங்கள்.</span>
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="rounded-2xl overflow-hidden bg-white shadow-md group relative">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Architecture Blueprint" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=Blueprint'">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-1">
+                            <span class="lang-en">Modern Villa Layout</span><span class="lang-ta">நவீன வில்லா வரைபடம்</span>
+                        </h4>
+                        <span class="text-brand-500 text-sm font-semibold">2D Floor Plan</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="rounded-2xl overflow-hidden bg-white shadow-md group relative">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="3D Elevation" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=3D+Elevation'">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-1">
+                            <span class="lang-en">Residential 3D Elevation</span><span class="lang-ta">குடியிருப்பு 3D முகப்பு</span>
+                        </h4>
+                        <span class="text-brand-500 text-sm font-semibold">3D Render</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="rounded-2xl overflow-hidden bg-white shadow-md group relative">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=800&q=80" alt="Apartment Layout" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=Space+Planning'">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-1">
+                            <span class="lang-en">Compact Space Planning</span><span class="lang-ta">சிறிய இடத் திட்டமிடல்</span>
+                        </h4>
+                        <span class="text-brand-500 text-sm font-semibold">Surface Planning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-brand-500">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-industrial-950 mb-6">
+                <span class="lang-en">Ready to plan your dream home?</span><span class="lang-ta">உங்கள் கனவு இல்லத்தை திட்டமிட தயாரா?</span>
+            </h2>
+            <p class="text-industrial-900 font-medium text-lg mb-10 max-w-2xl mx-auto">
+                <span class="lang-en">Provide us with your plot dimensions, and our architectural team will generate a custom proposal and cost estimate.</span>
+                <span class="lang-ta">உங்கள் நிலத்தின் அளவை எங்களிடம் கூறுங்கள், எங்கள் கட்டிடக்கலை குழு ஒரு தனிப்பயன் திட்டத்தையும் செலவு மதிப்பீட்டையும் உருவாக்கும்.</span>
+            </p>
+            <div class="bg-white p-2 rounded-xl flex flex-col sm:flex-row shadow-xl max-w-2xl mx-auto">
+                <input type="text" placeholder="Plot Size (e.g., 30x40 ft)" class="flex-1 p-4 rounded-lg outline-none text-slate-700 bg-transparent mb-2 sm:mb-0">
+                <button class="bg-industrial-950 text-white font-bold px-8 py-4 rounded-lg hover:bg-slate-800 transition whitespace-nowrap">
+                    <span class="lang-en">Get Free Quote</span><span class="lang-ta">இலவச மதிப்பீடு பெற</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-industrial-950 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-16">
+                <div>
+                    <h2 class="text-4xl font-extrabold text-white mb-6">
+                        <span class="lang-en">Contact Design Team.</span><span class="lang-ta">வடிவமைப்பு குழுவை தொடர்பு கொள்க.</span>
+                    </h2>
+                    <p class="text-slate-400 mb-8 max-w-md">
+                        <span class="lang-en">Reach out to our architects for surface planning, Vastu consultation, and complete blueprints.</span>
+                        <span class="lang-ta">மேற்பரப்பு திட்டமிடல், வாஸ்து ஆலோசனை மற்றும் முழுமையான வரைபடங்களுக்கு எங்கள் கட்டிடக் கலைஞர்களைத் தொடர்புகொள்ளவும்.</span>
+                    </p>
+                </div>
+                
+                <div class="flex flex-col justify-center space-y-6 text-slate-300">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-slate-800 rounded-lg text-brand-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-bold mb-1">
+                                <span class="lang-en">Design Department</span><span class="lang-ta">வடிவமைப்பு பிரிவு</span>
+                            </h5>
+                            <p>+1 (555) 123-4568</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-slate-800 rounded-lg text-brand-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-bold mb-1">
+                                <span class="lang-en">Email</span><span class="lang-ta">மின்னஞ்சல்</span>
+                            </h5>
+                            <p>design@vat-builders.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>
+                    &copy; 2026 VAT-Builders. 
+                    <span class="lang-en">All rights reserved.</span><span class="lang-ta">அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dual Language Toggle Function
+        function toggleLanguage() {
+            const body = document.body;
+            const currentLang = body.getAttribute('data-lang');
+            const newLang = currentLang === 'en' ? 'ta' : 'en';
+            
+            // Switch body attribute
+            body.setAttribute('data-lang', newLang);
+            
+            // Update button text
+            document.getElementById('lang-btn-text').innerText = newLang === 'en' ? 'தமிழ்' : 'English';
+        }
+
+        // Mobile Menu Toggle Function
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+</body>
+</html>
