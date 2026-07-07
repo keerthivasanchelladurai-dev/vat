@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centring Rentals & Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Modern Glassmorphism Utility */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-200">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight text-blue-900">BuildRentals.</div>
+            <div class="space-x-6 text-sm font-medium">
+                <a href="#products" class="hover:text-blue-600 transition">Equipment</a>
+                <a href="#portfolio" class="hover:text-blue-600 transition">Portfolio</a>
+                <a href="#contact" class="px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 text-center max-w-4xl mx-auto">
+        <h1 class="text-5xl font-extrabold tracking-tight text-slate-900 mb-6">
+            Reliable Centring Equipment for Your Next Big Build.
+        </h1>
+        <p class="text-lg text-slate-600 mb-10 max-w-2xl mx-auto">
+            Top-quality spans, jockeys, and column boxes available for rent. Explore our inventory and see our materials in action on real construction sites.
+        </p>
+        <a href="#products" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+            View Inventory
+        </a>
+    </header>
+
+    <!-- Rental Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-10 text-center">Available Equipment</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Product 1: Span -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-slate-200 rounded-xl mb-6 flex items-center justify-center text-slate-400">
+                        <!-- Replace with actual image: <img src="span.jpg" class="object-cover w-full h-full rounded-xl" /> -->
+                        [Span Image]
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Adjustable Spans</h3>
+                    <p class="text-slate-600 text-sm">Heavy-duty telescopic spans for reliable slab support. Available in various lengths.</p>
+                </div>
+
+                <!-- Product 2: Jockey -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-slate-200 rounded-xl mb-6 flex items-center justify-center text-slate-400">
+                        [Jockey Image]
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Jockeys</h3>
+                    <p class="text-slate-600 text-sm">Durable jockeys to ensure perfect leveling and load distribution for your framework.</p>
+                </div>
+
+                <!-- Product 3: Column Box -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="h-48 bg-slate-200 rounded-xl mb-6 flex items-center justify-center text-slate-400">
+                        [Column Box Image]
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Column Boxes</h3>
+                    <p class="text-slate-600 text-sm">Precision-made steel column boxes for flawless concrete pillar casting.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Bento Grid Section -->
+    <section id="portfolio" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-10 text-center">Our Work Portfolio</h2>
+            
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-auto md:h-[600px]">
+                
+                <div class="md:col-span-2 md:row-span-2 rounded-3xl bg-slate-200 overflow-hidden relative group">
+                    <div class="absolute inset-0 bg-black/40 flex items-end p-6 opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h3 class="text-white font-bold text-xl">Commercial Complex, City Center</h3>
+                    </div>
+                    <div class="w-full h-full flex items-center justify-center text-slate-500">[Large Project Image]</div>
+                </div>
+                
+                <div class="md:col-span-2 rounded-3xl bg-slate-200 overflow-hidden relative group">
+                     <div class="absolute inset-0 bg-black/40 flex items-end p-6 opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h3 class="text-white font-bold text-lg">Residential Villa Framework</h3>
+                    </div>
+                    <div class="w-full h-full min-h-[200px] flex items-center justify-center text-slate-500">[Medium Project Image]</div>
+                </div>
+                
+                <div class="rounded-3xl bg-slate-200 overflow-hidden relative group">
+                    <div class="absolute inset-0 bg-black/40 flex items-end p-4 opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h3 class="text-white font-bold text-sm">Column Setup</h3>
+                    </div>
+                    <div class="w-full h-full min-h-[200px] flex items-center justify-center text-slate-500">[Image]</div>
+                </div>
+                
+                <div class="rounded-3xl bg-slate-200 overflow-hidden relative group">
+                    <div class="absolute inset-0 bg-black/40 flex items-end p-4 opacity-0 group-hover:opacity-100 transition duration-300">
+                        <h3 class="text-white font-bold text-sm">Slab Support</h3>
+                    </div>
+                    <div class="w-full h-full min-h-[200px] flex items-center justify-center text-slate-500">[Image]</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 py-12 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-white mb-4">Ready to start your project?</h2>
+            <p class="mb-8">Contact us today for rental quotes and availability.</p>
+            <a href="mailto:contact@example.com" class="px-6 py-3 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition border border-slate-700">
+                Email Us: contact@example.com
+            </a>
+            <p class="mt-12 text-sm">&copy; 2026 BuildRentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
